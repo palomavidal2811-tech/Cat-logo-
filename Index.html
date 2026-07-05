@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacienda Campo Esperanza</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Cormorant Garamond', serif;
+    background: #f5f0e8;
+    color: #3a2e26;
+    overflow-x: hidden;
+}
+
+/* ===== PORTADA ===== */
+.portada{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #2c2418 0%, #3d3226 50%, #2c2418 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.portada::before{
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url('logo.png') center/120px no-repeat;
+    opacity: 0.05;
+}
+
+.portada-linea{
+    width: 80px;
+    height: 1px;
+    background: #c9a96e;
+    margin: 20px auto;
+}
+
+.portada-logo{
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    background: #f5f0e8;
+    border-radius: 50%;
+    padding: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 60px rgba(201, 169, 110, 0.2);
+}
+
+.portada h1{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4em;
+    font-weight: 300;
+    color: #f5f0e8;
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.portada h1 span{
+    display: block;
+    font-size: 0.4em;
+    letter-spacing: 15px;
+    color: #c9a96e;
+    font-weight: 400;
+    margin-top: 10px;
+}
+
+.portada-sub{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85em;
+    color: #c9a96e;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 300;
+    margin-top: 15px;
+}
+
+/* ===== SECCIÓN INTRO ===== */
+.intro{
+    background: #f5f0e8;
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.intro-linea{
+    width: 60px;
+    height: 1px;
+    background: #c9a96e;
+    margin: 0 auto 30px;
+}
+
+.intro .etiqueta{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    color: #c9a96e;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.intro h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8em;
+    font-weight: 300;
+    color: #2c2418;
+    font-style: italic;
+    margin-bottom: 25px;
+    line-height: 1.3;
+}
+
+.intro p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1em;
+    color: #6b5d50;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 2;
+    font-weight: 300;
+}
+
+/* ===== PROMOCIÓN ===== */
+.promo{
+    background: linear-gradient(135deg, #2c2418 0%, #3d3226 100%);
+    padding: 70px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.promo::before,
+.promo::after{
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: 50%;
+}
+
+.promo::before{
+    top: -100px;
+    left: -100px;
+}
+
+.promo::after{
+    bottom: -100px;
+    right: -100px;
+}
+
+.promo .etiqueta{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75em;
+    color: #c9a96e;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.promo .descuento{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7em;
+    font-weight: 300;
+    color: #f5f0e8;
+    line-height: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.promo .descuento span{
+    font-size: 0.4em;
+    color: #c9a96e;
+    vertical-align: super;
+}
+
+.promo h3{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2em;
+    font-weight: 400;
+    color: #f5f0e8;
+    margin: 15px 0;
+    font-style: italic;
+    position: relative;
+    z-index: 2;
+}
+
+.promo .vigencia{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85em;
+    color: #c9a96e;
+    letter-spacing: 3px;
+    font-weight: 300;
+    position: relative;
+    z-index: 2;
+    padding: 12px 30px;
+    border: 1px solid #c9a96e;
+    display: inline-block;
+    margin-top: 15px;
+}
+
+.promo .linea-promo{
+    width: 60px;
+    height: 1px;
+    background: #c9a96e;
+    margin: 25px auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== SECCIÓN DESTACADA ===== */
+.destacada{
+    display: flex;
+    min-height: 80vh;
+}
+
+.destacada-img{
+    flex: 1;
+    background: url('comida.png') center/cover no-repeat;
+    min-height: 400px;
+}
+
+.destacada-texto{
+    flex: 1;
+    background: #2c2418;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.destacada-texto .etiqueta{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    color: #c9a96e;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.destacada-texto h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3em;
+    font-weight: 300;
+    color: #f5f0e8;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.destacada-texto p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9em;
+    color: #a89888;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 30px;
+}
+
+.destacada-texto .precio-grande{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5em;
+    color: #c9a96e;
+    font-weight: 300;
+}
+
+.destacada-texto .precio-grande small{
+    font-size: 0.35em;
+    color: #a89888;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.btn-reservar-destacado{
+    display: inline-block;
+    margin-top: 30px;
+    padding: 15px 40px;
+    background: transparent;
+    border: 1px solid #c9a96e;
+    color: #c9a96e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-reservar-destacado:hover{
+    background: #c9a96e;
+    color: #2c2418;
+}
+
+/* ===== GRID DE SERVICIOS ===== */
+.servicios-titulo{
+    text-align: center;
+    padding: 80px 20px 40px;
+    background: #f5f0e8;
+}
+
+.servicios-titulo .etiqueta{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    color: #c9a96e;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.servicios-titulo h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3em;
+    font-weight: 300;
+    color: #2c2418;
+    margin-top: 10px;
+}
+
+.grid-servicios{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: #f5f0e8;
+    padding: 0 40px 80px;
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.servicio-card{
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+    cursor: pointer;
+}
+
+.servicio-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.servicio-card:hover img{
+    transform: scale(1.08);
+}
+
+.servicio-overlay{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 40px 30px;
+    background: linear-gradient(transparent, rgba(44, 36, 24, 0.95));
+    color: #f5f0e8;
+}
+
+.servicio-overlay .etiqueta{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6em;
+    color: #c9a96e;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+.servicio-overlay h3{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8em;
+    font-weight: 400;
+    margin: 8px 0;
+    line-height: 1.2;
+}
+
+.servicio-overlay p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75em;
+    color: #c8bfb5;
+    font-weight: 300;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.servicio-overlay .precio-tag{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2em;
+    color: #c9a96e;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.btn-reservar{
+    display: inline-block;
+    padding: 12px 30px;
+    background: transparent;
+    border: 1px solid #c9a96e;
+    color: #c9a96e;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-reservar:hover{
+    background: #c9a96e;
+    color: #2c2418;
+}
+
+/* ===== PARALLAX ===== */
+.parallax{
+    height: 50vh;
+    background: url('piscina.png') center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.parallax::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 36, 24, 0.5);
+}
+
+.parallax-content{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #f5f0e8;
+}
+
+.parallax-content h2{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5em;
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.parallax-content p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85em;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 300;
+    color: #c9a96e;
+}
+
+/* ===== FOOTER / CONTACTO ===== */
+footer{
+    background: #2c2418;
+    padding: 70px 40px 40px;
+    color: #f5f0e8;
+}
+
+.footer-contenido{
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.footer-logo{
+    text-align: center;
+    padding-right: 40px;
+    border-right: 1px solid rgba(201, 169, 110, 0.3);
+}
+
+.footer-logo img{
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    background: #f5f0e8;
+    border-radius: 50%;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.footer-logo h3{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6em;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.footer-logo p{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    color: #a89888;
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+
+.footer-info{
+    padding-left: 20px;
+}
+
+.footer-info .bloque{
+    margin-bottom: 30px;
+}
+
+.footer-info .bloque-titulo{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65em;
+    color: #c9a96e;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 12px;
+}
+
+.footer-info .telefono{
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2em;
+    color: #f5f0e8;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.footer-info .redes{
+    list-style: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85em;
+    color: #c8bfb5;
+    font-weight: 300;
+    line-height: 2;
+}
+
+.footer-info .redes li{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-info .redes li::before{
+    content: '◆';
+    color: #c9a96e;
+    font-size: 0.6em;
+}
+
+.footer-bottom{
+    max-width: 1000px;
+    margin: 50px auto 0;
+    padding-top: 25px;
+    border-top: 1px solid rgba(201, 169, 110, 0.3);
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7em;
+    color: #a89888;
+    letter-spacing: 3px;
+    font-weight: 300;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+    .portada h1{
+        font-size: 2.5em;
+        letter-spacing: 4px;
+    }
+    
+    .portada h1 span{
+        letter-spacing: 6px;
+    }
+    
+    .destacada{
+        flex-direction: column;
+    }
+    
+    .destacada-texto{
+        padding: 50px 30px;
+    }
+    
+    .grid-servicios{
+        grid-template-columns: 1fr;
+        padding: 0 20px 60px;
+    }
+    
+    .servicio-card{
+        min-height: 400px;
+    }
+    
+    .intro h2,
+    .servicios-titulo h2{
+        font-size: 2em;
+    }
+    
+    .parallax-content h2{
+        font-size: 2.2em;
+    }
+    
+    .promo .descuento{
+        font-size: 5em;
+    }
+    
+    .footer-contenido{
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .footer-logo{
+        border-right: none;
+        border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+        padding-right: 0;
+        padding-bottom: 30px;
+    }
+    
+    .footer-info{
+        padding-left: 0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<section class="portada">
+    <img src="logo.png" alt="Logo" class="portada-logo">
+    <div class="portada-linea"></div>
+    <h1>
+        Hacienda
+        <span>Campo Esperanza</span>
+    </h1>
+    <div class="portada-linea"></div>
+    <p class="portada-sub">Catálogo de Servicios</p>
+</section>
+
+<!-- INTRO / DESCRIPCIÓN -->
+<section class="intro">
+    <span class="etiqueta">Sobre Nosotros</span>
+    <div class="intro-linea"></div>
+    <h2>Descanso, naturaleza y tradición en un solo lugar</h2>
+    <p>Hacienda Campo Esperanza es una hacienda de hospedaje y recreación donde las personas pueden descansar, convivir en la naturaleza y disfrutar de paseos a caballo en un ambiente tranquilo y familiar. Un refugio ideal para escapar de la rutina y reconectar con lo esencial.</p>
+    <div class="intro-linea" style="margin-top:30px;"></div>
+</section>
+
+<!-- PROMOCIÓN -->
+<section class="promo">
+    <span class="etiqueta">Promoción Especial</span>
+    <div class="descuento">20<span>%</span></div>
+    <h3>de descuento en Hospedaje Familiar</h3>
+    <div class="linea-promo"></div>
+    <div class="vigencia">Vigente del 1 al 31 de agosto</div>
+</section>
+
+<!-- SECCIÓN DESTACADA -->
+<section class="destacada">
+    <div class="destacada-img"></div>
+    <div class="destacada-texto">
+        <span class="etiqueta">Experiencia Gastronómica</span>
+        <h2>Platillo Tradicional con Bebida</h2>
+        <p>Saborea los auténticos sabores de nuestra tierra con un platillo tradicional preparado con ingredientes frescos y de la región, acompañado de una bebida refrescante.</p>
+        <div class="precio-grande">
+            <small>Desde</small>
+            $150
+        </div>
+        <a href="#" class="btn-reservar-destacado">Reservar</a>
+    </div>
+</section>
+
+<!-- TÍTULO SERVICIOS -->
+<section class="servicios-titulo">
+    <span class="etiqueta">Nuestros Servicios</span>
+    <h2>Experiencias Exclusivas</h2>
+</section>
+
+<!-- GRID DE SERVICIOS -->
+<section class="grid-servicios">
+
+    <div class="servicio-card">
+        <img src="recorrido.png" alt="Recorrido">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Cultura & Historia</span>
+            <h3>Recorrido Guiado por la Hacienda</h3>
+            <p>Conoce la historia y tradición de nuestros espacios históricos.</p>
+            <span class="precio-tag">$250</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+    <div class="servicio-card">
+        <img src="habitaciones 5.png" alt="Hospedaje 5">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Hospedaje Familiar</span>
+            <h3>Hospedaje para 5 Personas</h3>
+            <p>Espacio amplio y cómodo para disfrutar en familia o con amigos.</p>
+            <span class="precio-tag">$1,500</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+    <div class="servicio-card">
+        <img src="habitacion 2.png" alt="Hospedaje 2">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Estancia Romántica</span>
+            <h3>Hospedaje para 2 Personas</h3>
+            <p>Acogedora habitación perfecta para una escapada en pareja.</p>
+            <span class="precio-tag">$800</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+    <div class="servicio-card">
+        <img src="eventos.png" alt="Actividad recreativa">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Diversión & Música</span>
+            <h3>Actividad Recreativa</h3>
+            <p>Música en vivo, juegos y convivencia para toda la familia.</p>
+            <span class="precio-tag">$200</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+    <div class="servicio-card">
+        <img src="fiestas.png" alt="Fiestas">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Eventos Especiales</span>
+            <h3>Espacio para Fiestas y Reuniones</h3>
+            <p>El lugar perfecto para celebrar tus momentos más importantes.</p>
+            <span class="precio-tag">$3,500</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+    <div class="servicio-card">
+        <img src="piscina.png" alt="Alberca">
+        <div class="servicio-overlay">
+            <span class="etiqueta">Relax & Diversión</span>
+            <h3>Uso de Alberca Todo el Día</h3>
+            <p>Disfruta de nuestra hermosa alberca en un ambiente tranquilo.</p>
+            <span class="precio-tag">$100</span>
+            <a href="#" class="btn-reservar">Reservar</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- PARALLAX -->
+<section class="parallax">
+    <div class="parallax-content">
+        <h2>Vive la experiencia</h2>
+        <p>Hacienda Campo Esperanza</p>
+    </div>
+</section>
+
+<!-- FOOTER / CONTACTO -->
+<footer>
+    <div class="footer-contenido">
+        
+        <div class="footer-logo">
+            <img src="logo.png" alt="Logo">
+            <h3>Hacienda Campo Esperanza</h3>
+            <p>Catálogo de Servicios 2026</p>
+        </div>
+
+        <div class="footer-info">
+            
+            <div class="bloque">
+                <div class="bloque-titulo">Teléfono</div>
+                <div class="telefono">55 1234 5678</div>
+            </div>
+
+            <div class="bloque">
+                <div class="bloque-titulo">Redes Sociales</div>
+                <ul class="redes">
+                    <li>Facebook: Hacienda Campo Esperanza</li>
+                    <li>Instagram: @HaciendaCampoEsperanza</li>
+                    <li>TikTok: @CampoEsperanza</li>
+                </ul>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Hacienda Campo Esperanza — Todos los derechos reservados
+    </div>
+</footer>
+
+</body>
+</html>
